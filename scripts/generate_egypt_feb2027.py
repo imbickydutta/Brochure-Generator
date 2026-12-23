@@ -257,7 +257,16 @@ CSS+="""
 .terms td:first-child{width:32%;color:#efcb74}
 .terms tr:nth-child(even){background:#c3a36012}
 .terms h3{text-align:left}
-.terms .contact{font-size:12pt;letter-spacing:.03em}
+.terms .contact{font:15pt/1.5 'EB Garamond';border-top:1px solid #69502c;padding-top:4mm;margin-top:5mm}
+.terms .contact a{text-decoration:underline}
+.terms th,.terms td{padding:4mm 3mm}
+.terms th{font-size:11pt}
+.terms td{font-size:15pt}
+.terms td:nth-child(2){width:29%}
+.terms b{color:#efcb74}
+.provisions{display:grid;grid-template-columns:1fr 1fr;gap:4mm 8mm}
+.provisions p{font-size:14.5pt;line-height:1.24}
+.provisions b{display:block;margin-bottom:1mm}
 .notes ul{gap:5mm}.notes li{font-size:17pt}
 .bookinglinks{display:flex;align-items:center;justify-content:center;gap:10mm;border-block:1px solid #90703c;margin-top:9mm;padding:5mm 0}
 .bookinglinks img{width:34mm;height:34mm;background:white;display:block}
@@ -336,23 +345,28 @@ def build():
     money=[('Base package','1,61,220'),('GST · 5%','8,061'),('TCS · 2%','3,224.40'),('Total per person','1,72,505.40')]
     rows=''.join(f'<div class="row {"total" if j==3 else ""}"><span>{key}</span><b>₹{val}</b></div>' for j,(key,val) in enumerate(money))
     closing('Booking &amp; Pricing',
-        block('Step 1 &nbsp; · &nbsp; Booking confirmation','₹55,000 per person at booking')+
+        block('Step 1 &nbsp; · &nbsp; Booking confirmation','₹55,000 per person at booking<br><small>The full booking advance is non-refundable.</small>')+
         block('Step 2 &nbsp; · &nbsp; Remaining balance','USD 1,130 per person<br><small>Equivalent to ₹1,06,220 at ₹94 per USD. Taxes are additional.</small>')+
         '<div class="block"><h3>Price breakdown &nbsp; · &nbsp; Twin sharing</h3>'+rows+'<small>The total includes ₹11,285.40 in GST and TCS.</small></div>'+
         block('Pay separately','Mandatory tips &nbsp; · &nbsp; USD 80 per person for the trip<br>Optional Luxor balloon flight &nbsp; · &nbsp; USD 95 per person')+
         '<div class="contact"><h3>To book</h3>Confirm availability and flight details with Bidesh &amp; Beyond.<br><a href="tel:+917001347896">Call +91 70013 47896</a> &nbsp; · &nbsp; <a href="https://wa.me/917001347896">Message on WhatsApp</a></div>','price')
     def checklist(title,lead,items):
         closing(title,'<h3>'+lead+'</h3><ul>'+''.join(f'<li>{item}</li>' for item in items)+'</ul>','checklist')
-    closing('Cancellation &amp; Refunds',"""
-        <p>Before paying, ask Bidesh &amp; Beyond for the written cancellation terms for the 2 February 2027 departure. Confirm how each payment would be treated if your plans change.</p>
-        <table><tr><th>Payment</th><th>What to confirm before booking</th></tr>
-        <tr><td>₹55,000 advance</td><td>Is any of the booking amount refundable? Which cancellation dates affect the amount you can recover?</td></tr>
-        <tr><td>USD 1,130 balance</td><td>What deductions apply once the hotels, sleeper cabin and cruise have been confirmed?</td></tr>
-        <tr><td>Taxes and fees</td><td>How will GST, TCS, exchange rates and any processing fees affect the final refund?</td></tr>
-        <tr><td>Independent flights</td><td>Check the cancellation and change fees with your airline or ticket provider separately.</td></tr></table>
-        <h3>If your plans change</h3>
-        <p>Contact the team promptly with your booking reference, the travellers’ names and the departure date. Ask for written confirmation of the cancellation date, deductions, refund amount and expected payment date.</p>
-        <div class="contact"><a href="https://wa.me/917001347896">WhatsApp &nbsp; +91 70013 47896</a></div>""",'terms')
+    closing('Cancellation &amp; Refund Policy',"""
+        <p>Your cancellation window depends on when Bidesh &amp; Beyond receives your written request. The ₹55,000 booking advance is non-refundable.</p>
+        <table><tr><th>Before departure</th><th>₹55,000 advance</th><th>USD 1,130 balance</th></tr>
+        <tr><td>45 days or more</td><td>Non-refundable</td><td>No payment due</td></tr>
+        <tr><td>30–44 days</td><td>Non-refundable</td><td><b>50% refund</b><br><small>USD 565 equivalent if paid in full, before applicable fees.</small></td></tr>
+        <tr><td>Less than 30 days<br><small>Including no-shows</small></td><td>Non-refundable</td><td>No refund</td></tr></table>
+        <h3>Other provisions</h3>
+        <div class="provisions">
+        <p><b>Force majeure</b>No refund applies if natural disasters, extreme weather, government orders, civil unrest, airline disruptions, pandemics or other events beyond our control disrupt the tour.</p>
+        <p><b>Itinerary changes</b>Bidesh &amp; Beyond may change, replace or omit parts of the itinerary for safety or operational reasons without liability.</p>
+        <p><b>Processing and conversion fees</b>We deduct transaction, currency conversion and payment gateway fees from applicable refunds.</p>
+        <p><b>Refund timeline</b>We process approved refunds within 14–21 working days, subject to banking and payment processing times.</p>
+        </div>
+        <div class="contact">Written cancellations &nbsp; · &nbsp; <a href="mailto:bideshandbeyond@gmail.com">bideshandbeyond@gmail.com</a><br>
+        <a href="tel:+917001347896">Enquiries &nbsp; +91 70013 47896</a></div>""",'terms')
     checklist('What’s Included','Your Egypt package covers',[
         'Four nights in hotels rated four stars or higher, split between the Cairo and Giza area and Hurghada.',
         'Three nights on a five-star Nile cruise from Aswan to Luxor.',
