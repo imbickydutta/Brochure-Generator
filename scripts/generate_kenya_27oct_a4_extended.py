@@ -24,23 +24,25 @@ HOTEL_IMGS = [
 ]
 
 
-def prep_hotel_photos():
+def prep_hotel_photos(hotel_dir=HOTEL_DIR, cache=HOTEL_CACHE, images=HOTEL_IMGS):
     from PIL import Image as PILImage
-    os.makedirs(HOTEL_CACHE, exist_ok=True)
+    os.makedirs(cache, exist_ok=True)
     paths = {}
-    for fname in HOTEL_IMGS:
+    for fname in images:
         jpg_name = os.path.splitext(fname)[0] + ".jpg"
-        dst = f"{HOTEL_CACHE}/{jpg_name}"
-        if not os.path.exists(dst):
-            img = PILImage.open(f"{HOTEL_DIR}/{fname}").convert("RGB")
+        dst = f"{cache}/{jpg_name}"
+        source = Path(hotel_dir) / fname
+        if not os.path.exists(dst) or source.stat().st_mtime > os.path.getmtime(dst):
+            with PILImage.open(source) as original:
+                img = original.convert("RGB")
             img.thumbnail((1000, 1000), PILImage.LANCZOS)
             img.save(dst, "JPEG", quality=65, optimize=True)
-            print(f"  Cached {fname} → {os.path.getsize(dst)//1024} KB")
+            print(f"  Cached {fname} ({os.path.getsize(dst)//1024} KB)")
         paths[fname] = dst
     return paths
 
 # ── Extra CSS injected after the v2 overrides ─────────────────────────────────
-NEW_CSS = """
+HOTEL_CSS = """
 /* Hotel stay pages — Kenya dark gold theme */
 .ht-k {
   background:#0E0C09;
@@ -92,6 +94,9 @@ NEW_CSS = """
   text-transform:uppercase; text-align:center;
   padding-top:2mm;
 }
+"""
+
+NEW_CSS = HOTEL_CSS + """
 /* Cover — make brand name bigger */
 .cv-brand { font-size:17pt !important; letter-spacing:.28em !important; margin-bottom:5mm !important; }
 /* Pricing page — bigger fonts for mobile readability */
@@ -135,34 +140,44 @@ _hotel_photo_paths = {}   # populated by prep_hotel_photos() before build
 
 
 def _hotel_page(eyebrow, title, sub, img1, img2, img3, place_name,
-                pos1="center center", pos2="center center", pos3="center center"):
-    def p(fname):
-        return _hotel_photo_paths.get(fname, f"{HOTEL_DIR}/{fname}")
+                pos1="center center", pos2="center center", pos3="center center",
+                *, logo_uri=None, image_uri=None, year=2026):
+    logo_uri = logo_uri or f"file://{LOGO}"
+
+    def photo(fname, css_class, position):
+        if fname is None:
+            return f'<div class="{css_class} ht-k-placeholder" aria-hidden="true"></div>'
+        if image_uri:
+            src = image_uri(fname)
+        else:
+            src = f"file://{_hotel_photo_paths.get(fname, f'{HOTEL_DIR}/{fname}')}"
+        return f'<img class="{css_class}" src="{src}" alt="" style="object-position:{position}">'
+
     branding = (
         '<div class="ht-k-brand">'
         '<div class="ht-k-brand-rule"></div>'
-        f'<img src="file://{LOGO}" style="width:15mm;height:15mm;object-fit:contain;'
+        f'<img src="{logo_uri}" style="width:15mm;height:15mm;object-fit:contain;'
         f'opacity:0.55;display:block;margin:4mm auto 3mm;">'
         '<div style="font-family:\'Cinzel Decorative\',serif;font-size:14pt;font-weight:700;'
         'color:#F5EFE6;letter-spacing:.05em;text-align:center;margin-bottom:1.5mm;">'
         'Bidesh &amp; Beyond</div>'
         '<div style="font-family:\'Cinzel\',serif;font-size:8.5pt;letter-spacing:.26em;'
         'color:#D4AF37;text-transform:uppercase;text-align:center;">'
-        'Curated Safari Journeys &nbsp;&middot;&nbsp; Kenya 2026</div>'
+        f'Curated Safari Journeys &nbsp;&middot;&nbsp; Kenya {year}</div>'
         '<div class="ht-k-brand-rule" style="margin-top:4mm;"></div>'
         '</div>'
     )
     return (
         f'<div class="page ht-k">'
-        f'<img class="ht-k-logo" src="file://{LOGO}" alt="">'
+        f'<img class="ht-k-logo" src="{logo_uri}" alt="">'
         f'<div class="ht-k-brow">{eyebrow}</div>'
         f'<div class="ht-k-rule"></div>'
         f'<div class="ht-k-title">{title}</div>'
         f'<div class="ht-k-sub">{sub}</div>'
-        f'<img class="ht-k-hero" src="file://{p(img1)}" alt="" style="object-position:{pos1}">'
+        f'{photo(img1, "ht-k-hero", pos1)}'
         f'<div class="ht-k-row">'
-        f'<img class="ht-k-img" src="file://{p(img2)}" alt="" style="object-position:{pos2}">'
-        f'<img class="ht-k-img" src="file://{p(img3)}" alt="" style="object-position:{pos3}">'
+        f'{photo(img2, "ht-k-img", pos2)}'
+        f'{photo(img3, "ht-k-img", pos3)}'
         f'</div>'
         f'{branding}'
         f'<div class="ht-k-attrs">{place_name}</div>'
