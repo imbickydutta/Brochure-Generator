@@ -1,0 +1,68 @@
+{
+  "balloon": {
+    "title": "Luxor balloon flight",
+    "artist": "Mustang Joe",
+    "url": "https://commons.wikimedia.org/wiki/File:Hot_air_balloons_over_the_Valley_of_the_Kings_-_Flickr_-_Mustang_Joe.jpg",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abu": {
+    "title": "Abu Simbel",
+    "artist": "youssef_alam",
+    "url": "https://commons.wikimedia.org/wiki/File:Ramsis%2C_Aswan_Governorate%2C_Egypt_-_panoramio.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "west": {
+    "title": "Hatshepsut",
+    "artist": "Diego Delso",
+    "url": "https://commons.wikimedia.org/wiki/File:Templo_funerario_de_Hatshepsut%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_13.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "island": {
+    "title": "Philae",
+    "artist": "Holger Uwe Schmitt",
+    "url": "https://commons.wikimedia.org/wiki/File:1977_bis_1980_wurde_die_Tempel_auf_der_Insel_Philae_auf_die_h%C3%B6her_gelegene_Insel_Agilka_versetzt._01.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "columns": {
+    "title": "Kom Ombo",
+    "artist": "R?mih",
+    "url": "https://commons.wikimedia.org/wiki/File:Kom_Ombo.JPG",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "temple": {
+    "title": "Luxor Temple",
+    "artist": "Holger Uwe Schmitt",
+    "url": "https://commons.wikimedia.org/wiki/File:1550_bis_1070_v._Chr._ca._wurde_der_Tempel_von_Luxor_erbaut._01.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "library": {
+    "title": "Alexandria library",
+    "artist": "Azniv Stepanian",
+    "url": "https://commons.wikimedia.org/wiki/File:Alexandrina_Library_in_Alexandria%2C_Egypt._03.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "catacomb": {
+    "title": "Catacombs",
+    "artist": "Clemens Schmillen",
+    "url": "https://commons.wikimedia.org/wiki/File:CatacombsKomElShoqafa1.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "valley": {
+    "title": "Valley of the Kings",
+    "artist": "Peter J. Bubenik",
+    "url": "https://commons.wikimedia.org/wiki/File:Luxor%2C_Tal_der_K%C3%B6nige_%281995%2C_860x605%29.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "memnon": {
+    "title": "Colossi of Memnon",
+    "artist": "MusikAnimal",
+    "url": "https://commons.wikimedia.org/wiki/File:Colossi_of_Memnon_May_2015_2.JPG",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "tower": {
+    "title": "Qaitbay Citadel",
+    "artist": "Hmkree",
+    "url": "https://commons.wikimedia.org/wiki/File:%D9%82%D9%84%D8%B9%D8%A9_%D9%82%D8%A7%D9%8A%D8%AA%D8%A8%D8%A7%D9%8A_%D9%85%D9%86_%D8%A7%D9%84%D8%AC%D9%88.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+}
